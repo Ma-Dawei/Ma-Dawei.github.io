@@ -2061,3 +2061,79 @@ body.home .home-hero-meta span b { color: #8a6a2a; }
 /* 刊头去两行文案后收紧高度 */
 body.home .home-hero { min-height: 206px; padding: 28px 36px 26px; }
 @media (max-width: 720px) { body.home .home-hero { min-height: 0; padding: 24px 22px 20px; } }
+
+
+/* ============================================================
+   统一白底 + 黛青强调色（取自刊头山河插画的山影）
+   ============================================================ */
+:root {
+  --accent: #3b5a72;
+  --accent-hover: #2c4759;
+  --accent-soft: rgba(59, 90, 114, 0.34);
+  --accent-tint: rgba(59, 90, 114, 0.07);
+  --line: #e8e4da;
+  --line-soft: #ece8de; }
+
+/* 所有页面统一白底 */
+body.home {
+  background-color: #fff;
+  background-image: none; }
+body.home #header { border-bottom-color: var(--line); }
+body.home #footer { color: #9a9083; }
+
+/* 卡片：白底 + 细边 + 轻阴影，强调色只落在细节上 */
+.home-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(43, 37, 32, 0.04); }
+  .home-card:hover {
+    border-color: #d6d0c4;
+    box-shadow: 0 8px 20px rgba(43, 37, 32, 0.07); }
+  .home-card.is-featured {
+    background: #fff;
+    border-color: var(--line);
+    border-left: 3px solid var(--accent);
+    box-shadow: 0 4px 16px rgba(43, 37, 32, 0.06); }
+    .home-card.is-featured:hover {
+      box-shadow: 0 4px 16px rgba(43, 37, 32, 0.06); }
+
+.home-section-head { color: #5f574c; }
+  .home-section-head::before { background: var(--accent); }
+  .home-section-head::after { background: #e6e1d6; }
+  .home-section-head em { color: #9c9484; }
+
+.home-card-meta { color: #9a9083; }
+.home-date { color: #9a9083; }
+.home-cat {
+  color: var(--accent);
+  border-color: var(--accent-soft); }
+  .home-cat:hover { background: var(--accent-tint); }
+
+.home-card-title a { color: #2a2520; }
+  .home-card-title a:hover { color: var(--accent); }
+.home-card-excerpt { color: #5a534a; }
+.home-card-foot { border-top-color: var(--line-soft); }
+.home-more { color: var(--accent); }
+  .home-more:hover { color: var(--accent-hover); }
+.home-tags a:hover {
+  color: var(--accent);
+  border-color: var(--accent-soft); }
+
+/* 刊头统计 / 回顶按钮 / 列表页 / 侧栏：同用黛青 */
+body.home .home-hero-meta b { color: var(--accent); }
+body.home .home-hero-meta span b { color: #6b6154; }
+body.home .home-hero-meta a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent); }
+body.home .home-hero-kicker { color: var(--accent); }
+
+.list-kicker { color: var(--accent); }
+.list-sub a { color: var(--accent); }
+.post-archive .listing li:hover a { color: var(--accent); }
+.term-list .term-item a:hover { color: var(--accent); }
+#sidebar .widget .widget-title a:hover { color: var(--accent); }
+
+#rocket:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 14px rgba(59, 90, 114, 0.18); }
+  #rocket:hover::before { border-color: var(--accent); }
