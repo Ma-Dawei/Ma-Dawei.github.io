@@ -1467,23 +1467,116 @@ em.search-keyword {
 
 
 /* ============================================================
-   首页分层排版（精选卡片 + 卡片网格）
+   首页设计：刊头 · 最新精选 · 往期网格
    ============================================================ */
-.home-feature {
-  margin: 8px 0 26px; }
+body.home {
+  background-color: #f4efe5;
+  background-image:
+    radial-gradient(1100px 520px at 12% -8%, rgba(255, 253, 247, 0.95), transparent 60%),
+    radial-gradient(900px 480px at 108% 10%, rgba(214, 199, 170, 0.45), transparent 60%);
+  background-attachment: fixed; }
+body.home .content_container { padding-top: 6px; }
+body.home #header { border-bottom-color: #d8cfbd; }
+body.home #header .site-name #logo { color: #2a2520; }
+body.home #footer { color: #8b8073; }
+
+.home-hero {
+  position: relative;
+  margin: 4px 0 26px;
+  padding: 30px 34px 26px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #2c2723 0%, #1f1b18 100%);
+  color: #f4ecdd;
+  box-shadow: 0 12px 28px rgba(35, 30, 26, 0.22);
+  overflow: hidden; }
+.home-hero::after {
+  content: '';
+  position: absolute;
+  right: -70px; top: -70px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 90, 0.25);
+  box-shadow: 0 0 0 22px rgba(201, 162, 90, 0.05), 0 0 0 46px rgba(201, 162, 90, 0.04);
+  pointer-events: none; }
+.home-hero-kicker {
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: #c9a25a; }
+.home-hero-title {
+  margin: 0 0 10px;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: #fbf4e6; }
+.home-hero-desc {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: rgba(244, 236, 221, 0.72);
+  letter-spacing: 0.04em; }
+.home-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(244, 236, 221, 0.14);
+  font-size: 12px;
+  color: rgba(244, 236, 221, 0.66);
+  letter-spacing: 0.06em; }
+.home-hero-meta b {
+  color: #e0b96b;
+  font-size: 18px;
+  font-weight: 600;
+  margin-right: 3px;
+  font-variant-numeric: tabular-nums; }
+
+.home-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 12px;
+  font-size: 12px;
+  color: #6b6154;
+  letter-spacing: 0.24em; }
+  .home-section-head::before {
+    content: '';
+    width: 3px;
+    height: 13px;
+    background: #b5452f; }
+  .home-section-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #d8cfbd; }
+  .home-section-head em {
+    font-style: normal;
+    font-size: 11px;
+    color: #9c917f;
+    letter-spacing: 0.12em; }
+
+.home-feature { margin: 0 0 26px; }
 
 .home-card {
-  background: #fff;
-  border: 1px solid #ece6d9;
-  border-radius: 2px;
-  padding: 20px 22px;
-  transition: border-color .18s ease, box-shadow .18s ease; }
+  background: #fffdf8;
+  border: 1px solid #e6ddca;
+  border-radius: 4px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 2px rgba(43, 37, 32, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
   .home-card:hover {
-    border-color: rgba(181, 69, 47, .35);
-    box-shadow: 0 4px 14px rgba(42, 37, 32, .06); }
+    transform: translateY(-2px);
+    border-color: #d6c3a3;
+    box-shadow: 0 8px 20px rgba(43, 37, 32, 0.08); }
   .home-card.is-featured {
-    padding: 26px 28px;
-    border-top: 2px solid #b5452f; }
+    padding: 28px 30px 24px;
+    border-left: 3px solid #b5452f;
+    background: #fffdf8;
+    box-shadow: 0 6px 18px rgba(43, 37, 32, 0.07); }
+    .home-card.is-featured:hover {
+      transform: none;
+      box-shadow: 0 6px 18px rgba(43, 37, 32, 0.07); }
 
 .home-card-meta {
   display: flex;
@@ -1491,35 +1584,32 @@ em.search-keyword {
   gap: 10px;
   margin-bottom: 10px;
   font-size: 12px;
-  color: #8b8073;
-  letter-spacing: .08em; }
-.home-date {
-  font-variant-numeric: tabular-nums; }
+  color: #9a8f7f;
+  letter-spacing: 0.08em; }
+.home-date { font-variant-numeric: tabular-nums; }
 .home-cat {
   color: #b5452f;
   text-decoration: none;
-  border: 1px solid rgba(181, 69, 47, .32);
-  padding: 1px 7px;
+  border: 1px solid rgba(181, 69, 47, 0.3);
+  padding: 1px 8px;
   border-radius: 2px;
   font-size: 11px;
-  letter-spacing: .05em; }
-  .home-cat:hover {
-    background: rgba(181, 69, 47, .06); }
+  letter-spacing: 0.06em; }
+  .home-cat:hover { background: rgba(181, 69, 47, 0.07); }
 
 .home-card-title {
   margin: 0 0 10px;
   font-size: 19px;
-  line-height: 1.45;
+  line-height: 1.48;
   font-weight: 700;
-  letter-spacing: .02em; }
+  letter-spacing: 0.02em; }
   .home-card.is-featured .home-card-title {
-    font-size: 25px;
-    line-height: 1.4; }
-  .home-card-title a {
-    color: #2a2520;
-    text-decoration: none; }
-    .home-card-title a:hover {
-      color: #b5452f; }
+    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", Georgia, serif;
+    font-size: 26px;
+    line-height: 1.4;
+    letter-spacing: 0.03em; }
+  .home-card-title a { color: #2a2520; text-decoration: none; }
+    .home-card-title a:hover { color: #b5452f; }
 
 .home-card-excerpt {
   margin: 0 0 16px;
@@ -1534,36 +1624,156 @@ em.search-keyword {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  padding-top: 11px;
-  border-top: 1px dashed #e6dfd2; }
+  padding-top: 12px;
+  border-top: 1px dashed #e3d9c5; }
 .home-more {
   color: #b5452f;
   font-size: 12.5px;
   text-decoration: none;
-  letter-spacing: .04em; }
-  .home-more:hover {
-    text-decoration: underline; }
+  letter-spacing: 0.05em; }
+  .home-more:hover { text-decoration: underline; }
 .home-tags a {
   display: inline-block;
   margin-left: 5px;
-  padding: 1px 8px;
+  padding: 1px 9px;
   font-size: 11px;
   color: #8b8073;
-  border: 1px solid #e6dfd2;
-  border-radius: 2px;
+  border: 1px solid #e3d9c5;
+  border-radius: 10px;
   text-decoration: none; }
   .home-tags a:hover {
     color: #b5452f;
-    border-color: rgba(181, 69, 47, .35); }
+    border-color: rgba(181, 69, 47, 0.4); }
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px; }
+
+@media (max-width: 720px) {
+  .home-hero { padding: 24px 22px 20px; }
+  .home-hero-title { font-size: 26px; }
+  .home-grid { grid-template-columns: 1fr; }
+  .home-card.is-featured .home-card-title { font-size: 22px; } }
+
+/* ============================================================
+   回到顶部：素雅圆形按钮（替换原小火箭）
+   ============================================================ */
+@media print, screen and (min-width: 48em) {
+  #rocket {
+    position: fixed;
+    right: 44px;
+    bottom: 48px;
+    display: block;
+    visibility: hidden;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(252, 250, 245, 0.94);
+    border: 1px solid rgba(42, 37, 32, 0.22);
+    box-shadow: 0 2px 10px rgba(42, 37, 32, 0.10);
+    opacity: 0;
+    transition: opacity .25s ease, visibility .25s ease, border-color .2s ease, box-shadow .2s ease; }
+  #rocket::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-top: 1.6px solid #5b5248;
+    border-left: 1.6px solid #5b5248;
+    transform: translate(-50%, -25%) rotate(45deg);
+    transition: border-color .2s ease, transform .2s ease; }
+  #rocket:hover {
+    border-color: #b5452f;
+    box-shadow: 0 4px 14px rgba(181, 69, 47, 0.18); }
+    #rocket:hover::before {
+      border-color: #b5452f;
+      transform: translate(-50%, -38%) rotate(45deg); }
+  #rocket.show {
+    visibility: visible;
+    opacity: 1; }
+  #rocket.launch {
+    opacity: 0;
+    transform: none; } }
+
+
+/* ============================================================
+   首页设计：刊头 · 最新精选 · 往期网格
+   ============================================================ */
+body.home {
+  background-color: #f4efe5;
+  background-image:
+    radial-gradient(1100px 520px at 12% -8%, rgba(255, 253, 247, 0.95), transparent 60%),
+    radial-gradient(900px 480px at 108% 10%, rgba(214, 199, 170, 0.45), transparent 60%);
+  background-attachment: fixed; }
+body.home .content_container { padding-top: 6px; }
+body.home #header { border-bottom-color: #d8cfbd; }
+body.home #header .site-name #logo { color: #2a2520; }
+body.home #footer { color: #8b8073; }
+
+.home-hero {
+  position: relative;
+  margin: 4px 0 26px;
+  padding: 30px 34px 26px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #2c2723 0%, #1f1b18 100%);
+  color: #f4ecdd;
+  box-shadow: 0 12px 28px rgba(35, 30, 26, 0.22);
+  overflow: hidden; }
+.home-hero::after {
+  content: '';
+  position: absolute;
+  right: -70px; top: -70px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 90, 0.25);
+  box-shadow: 0 0 0 22px rgba(201, 162, 90, 0.05), 0 0 0 46px rgba(201, 162, 90, 0.04);
+  pointer-events: none; }
+.home-hero-kicker {
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: #c9a25a; }
+.home-hero-title {
+  margin: 0 0 10px;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: #fbf4e6; }
+.home-hero-desc {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: rgba(244, 236, 221, 0.72);
+  letter-spacing: 0.04em; }
+.home-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(244, 236, 221, 0.14);
+  font-size: 12px;
+  color: rgba(244, 236, 221, 0.66);
+  letter-spacing: 0.06em; }
+.home-hero-meta b {
+  color: #e0b96b;
+  font-size: 18px;
+  font-weight: 600;
+  margin-right: 3px;
+  font-variant-numeric: tabular-nums; }
 
 .home-section-head {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 4px 0 14px;
+  margin: 2px 0 12px;
   font-size: 12px;
-  color: #5b5248;
-  letter-spacing: .22em; }
+  color: #6b6154;
+  letter-spacing: 0.24em; }
   .home-section-head::before {
     content: '';
     width: 3px;
@@ -1573,19 +1783,113 @@ em.search-keyword {
     content: '';
     flex: 1;
     height: 1px;
-    background: #e3dccd; }
+    background: #d8cfbd; }
+  .home-section-head em {
+    font-style: normal;
+    font-size: 11px;
+    color: #9c917f;
+    letter-spacing: 0.12em; }
+
+.home-feature { margin: 0 0 26px; }
+
+.home-card {
+  background: #fffdf8;
+  border: 1px solid #e6ddca;
+  border-radius: 4px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 2px rgba(43, 37, 32, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+  .home-card:hover {
+    transform: translateY(-2px);
+    border-color: #d6c3a3;
+    box-shadow: 0 8px 20px rgba(43, 37, 32, 0.08); }
+  .home-card.is-featured {
+    padding: 28px 30px 24px;
+    border-left: 3px solid #b5452f;
+    background: #fffdf8;
+    box-shadow: 0 6px 18px rgba(43, 37, 32, 0.07); }
+    .home-card.is-featured:hover {
+      transform: none;
+      box-shadow: 0 6px 18px rgba(43, 37, 32, 0.07); }
+
+.home-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #9a8f7f;
+  letter-spacing: 0.08em; }
+.home-date { font-variant-numeric: tabular-nums; }
+.home-cat {
+  color: #b5452f;
+  text-decoration: none;
+  border: 1px solid rgba(181, 69, 47, 0.3);
+  padding: 1px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: 0.06em; }
+  .home-cat:hover { background: rgba(181, 69, 47, 0.07); }
+
+.home-card-title {
+  margin: 0 0 10px;
+  font-size: 19px;
+  line-height: 1.48;
+  font-weight: 700;
+  letter-spacing: 0.02em; }
+  .home-card.is-featured .home-card-title {
+    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", Georgia, serif;
+    font-size: 26px;
+    line-height: 1.4;
+    letter-spacing: 0.03em; }
+  .home-card-title a { color: #2a2520; text-decoration: none; }
+    .home-card-title a:hover { color: #b5452f; }
+
+.home-card-excerpt {
+  margin: 0 0 16px;
+  color: #5b5248;
+  font-size: 13.5px;
+  line-height: 1.95;
+  text-align: justify; }
+
+.home-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px dashed #e3d9c5; }
+.home-more {
+  color: #b5452f;
+  font-size: 12.5px;
+  text-decoration: none;
+  letter-spacing: 0.05em; }
+  .home-more:hover { text-decoration: underline; }
+.home-tags a {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 9px;
+  font-size: 11px;
+  color: #8b8073;
+  border: 1px solid #e3d9c5;
+  border-radius: 10px;
+  text-decoration: none; }
+  .home-tags a:hover {
+    color: #b5452f;
+    border-color: rgba(181, 69, 47, 0.4); }
 
 .home-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-bottom: 20px; }
+  gap: 16px;
+  margin-bottom: 22px; }
 
 @media (max-width: 720px) {
-  .home-grid {
-    grid-template-columns: 1fr; }
-  .home-card.is-featured .home-card-title {
-    font-size: 21px; } }
+  .home-hero { padding: 24px 22px 20px; }
+  .home-hero-title { font-size: 26px; }
+  .home-grid { grid-template-columns: 1fr; }
+  .home-card.is-featured .home-card-title { font-size: 22px; } }
 
 /* ============================================================
    回到顶部：素雅圆形按钮（替换原小火箭）
