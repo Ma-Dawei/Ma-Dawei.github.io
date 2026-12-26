@@ -1932,3 +1932,85 @@ body.home #footer { color: #8b8073; }
   #rocket.launch {
     opacity: 0;
     transform: none; } }
+
+
+/* ============================================================
+   列表页（归档 / 分类 / 标签）：页眉 + 年份计数 + 词条列表
+   ============================================================ */
+.list-head {
+  margin: 0 0 4px; }
+.list-kicker {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: .3em;
+  color: #b5452f;
+  text-transform: uppercase; }
+.list-title {
+  margin: 0 0 8px;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .04em;
+  color: #2a2520; }
+.list-sub {
+  margin: 0;
+  padding-bottom: 12px;
+  font-size: 12.5px;
+  color: #8b8073;
+  letter-spacing: .06em;
+  border-bottom: 1px dashed #e3d9c5; }
+  .list-sub a {
+    color: #b5452f;
+    text-decoration: none; }
+    .list-sub a:hover { text-decoration: underline; }
+
+.post-archive h2 .year-count {
+  margin-left: 10px;
+  font: 400 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #a19684;
+  letter-spacing: .08em; }
+.post-archive .listing li {
+  transition: color .15s ease; }
+  .post-archive .listing li:hover a { color: #b5452f; }
+
+/* 分类 / 标签 总览列表 */
+.term-list {
+  list-style: none;
+  margin: 0;
+  padding: 0; }
+  .term-list .term-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 2px;
+    border-bottom: 1px dashed #e3d9c5; }
+    .term-list .term-item:last-child { border-bottom: none; }
+    .term-list .term-item a {
+      font-size: 15px;
+      color: #2a2520;
+      text-decoration: none;
+      letter-spacing: .02em; }
+      .term-list .term-item a:hover { color: #b5452f; }
+    .term-list .term-count {
+      font-size: 12px;
+      color: #9c917f;
+      white-space: nowrap; }
+
+/* 首页刊头统计可点击 */
+.home-hero-meta a {
+  color: rgba(244, 236, 221, 0.72);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(244, 236, 221, 0.32);
+  padding-bottom: 2px;
+  transition: color .18s ease, border-color .18s ease; }
+  .home-hero-meta a:hover {
+    color: #f4ecdd;
+    border-bottom-color: #c9a25a; }
+
+/* 侧栏小标题可点击进入对应列表 */
+#sidebar .widget .widget-title a {
+  color: inherit;
+  text-decoration: none; }
+  #sidebar .widget .widget-title a:hover { color: #b5452f; }
