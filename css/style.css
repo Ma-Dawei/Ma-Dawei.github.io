@@ -1464,3 +1464,167 @@ em.search-keyword {
   list-style: none; }
   .post-copyright li {
     margin: 8px 0; }
+
+
+/* ============================================================
+   首页分层排版（精选卡片 + 卡片网格）
+   ============================================================ */
+.home-feature {
+  margin: 8px 0 26px; }
+
+.home-card {
+  background: #fff;
+  border: 1px solid #ece6d9;
+  border-radius: 2px;
+  padding: 20px 22px;
+  transition: border-color .18s ease, box-shadow .18s ease; }
+  .home-card:hover {
+    border-color: rgba(181, 69, 47, .35);
+    box-shadow: 0 4px 14px rgba(42, 37, 32, .06); }
+  .home-card.is-featured {
+    padding: 26px 28px;
+    border-top: 2px solid #b5452f; }
+
+.home-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #8b8073;
+  letter-spacing: .08em; }
+.home-date {
+  font-variant-numeric: tabular-nums; }
+.home-cat {
+  color: #b5452f;
+  text-decoration: none;
+  border: 1px solid rgba(181, 69, 47, .32);
+  padding: 1px 7px;
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: .05em; }
+  .home-cat:hover {
+    background: rgba(181, 69, 47, .06); }
+
+.home-card-title {
+  margin: 0 0 10px;
+  font-size: 19px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: .02em; }
+  .home-card.is-featured .home-card-title {
+    font-size: 25px;
+    line-height: 1.4; }
+  .home-card-title a {
+    color: #2a2520;
+    text-decoration: none; }
+    .home-card-title a:hover {
+      color: #b5452f; }
+
+.home-card-excerpt {
+  margin: 0 0 16px;
+  color: #5b5248;
+  font-size: 13.5px;
+  line-height: 1.95;
+  text-align: justify; }
+
+.home-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 11px;
+  border-top: 1px dashed #e6dfd2; }
+.home-more {
+  color: #b5452f;
+  font-size: 12.5px;
+  text-decoration: none;
+  letter-spacing: .04em; }
+  .home-more:hover {
+    text-decoration: underline; }
+.home-tags a {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 8px;
+  font-size: 11px;
+  color: #8b8073;
+  border: 1px solid #e6dfd2;
+  border-radius: 2px;
+  text-decoration: none; }
+  .home-tags a:hover {
+    color: #b5452f;
+    border-color: rgba(181, 69, 47, .35); }
+
+.home-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 14px;
+  font-size: 12px;
+  color: #5b5248;
+  letter-spacing: .22em; }
+  .home-section-head::before {
+    content: '';
+    width: 3px;
+    height: 13px;
+    background: #b5452f; }
+  .home-section-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e3dccd; }
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px; }
+
+@media (max-width: 720px) {
+  .home-grid {
+    grid-template-columns: 1fr; }
+  .home-card.is-featured .home-card-title {
+    font-size: 21px; } }
+
+/* ============================================================
+   回到顶部：素雅圆形按钮（替换原小火箭）
+   ============================================================ */
+@media print, screen and (min-width: 48em) {
+  #rocket {
+    position: fixed;
+    right: 44px;
+    bottom: 48px;
+    display: block;
+    visibility: hidden;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(252, 250, 245, 0.94);
+    border: 1px solid rgba(42, 37, 32, 0.22);
+    box-shadow: 0 2px 10px rgba(42, 37, 32, 0.10);
+    opacity: 0;
+    transition: opacity .25s ease, visibility .25s ease, border-color .2s ease, box-shadow .2s ease; }
+  #rocket::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-top: 1.6px solid #5b5248;
+    border-left: 1.6px solid #5b5248;
+    transform: translate(-50%, -25%) rotate(45deg);
+    transition: border-color .2s ease, transform .2s ease; }
+  #rocket:hover {
+    border-color: #b5452f;
+    box-shadow: 0 4px 14px rgba(181, 69, 47, 0.18); }
+    #rocket:hover::before {
+      border-color: #b5452f;
+      transform: translate(-50%, -38%) rotate(45deg); }
+  #rocket.show {
+    visibility: visible;
+    opacity: 1; }
+  #rocket.launch {
+    opacity: 0;
+    transform: none; } }
