@@ -1264,9 +1264,9 @@ figure.highlight,
     color: #555;
     border-bottom: none;
     float: left; }
-    .post-nav a.pre {
+    .post-nav a.prev {
       float: left; }
-      .post-nav a.pre:before {
+      .post-nav a.prev:before {
         font-family: "FontAwesome";
         content: "\f0d9";
         padding-right: 0.3em; }
@@ -1276,6 +1276,16 @@ figure.highlight,
         font-family: "FontAwesome";
         content: "\f0da";
         padding-left: 0.3em; }
+    .post-nav .nav-label {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 6px;
+      font-size: 12px;
+      line-height: 18px;
+      color: #6b6154;
+      background: #f3f0e9;
+      border-radius: 3px;
+      vertical-align: 1px; }
     .post-nav a:hover {
       border-bottom: none;
       color: #222; }
@@ -2137,3 +2147,53 @@ body.home .home-hero-kicker { color: var(--accent); }
   border-color: var(--accent);
   box-shadow: 0 4px 14px rgba(59, 90, 114, 0.18); }
   #rocket:hover::before { border-color: var(--accent); }
+
+/* 私密文章解锁框 */
+.locked-box {
+  margin: 26px 0;
+  padding: 48px 24px 40px;
+  text-align: center;
+  border: 1px dashed var(--line, #e8e4da);
+  background: var(--accent-tint, rgba(59, 90, 114, 0.04));
+  border-radius: 4px; }
+  .locked-icon {
+    font-size: 34px;
+    color: var(--accent, #3b5a72);
+    margin-bottom: 12px; }
+  .locked-title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2a2520; }
+  .locked-desc {
+    margin: 0 0 22px;
+    color: #6b6154;
+    font-size: 14px; }
+  .locked-form {
+    display: inline-flex;
+    gap: 8px;
+    max-width: 100%; }
+  .locked-input {
+    padding: 8px 12px;
+    border: 1px solid #d6d0c4;
+    border-radius: 3px;
+    font-size: 14px;
+    width: 220px;
+    max-width: 60vw;
+    outline: none; }
+    .locked-input:focus { border-color: var(--accent, #3b5a72); }
+  .locked-btn {
+    padding: 8px 20px;
+    border: 0;
+    border-radius: 3px;
+    background: var(--accent, #3b5a72);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer; }
+    .locked-btn:hover { background: var(--accent-hover, #2c4759); }
+    .locked-btn:disabled { opacity: .6; cursor: default; }
+  .locked-msg {
+    margin: 14px 0 0;
+    min-height: 20px;
+    font-size: 13px;
+    color: #b5452f; }
